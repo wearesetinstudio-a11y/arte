@@ -20,7 +20,14 @@ const {
   jsonLd,
 } = Astro.props;
 
-const gaId = import.meta.env.PUBLIC_GA_ID;
+// Always ship GA4 for Arte - Dance. Env can override; empty/placeholder falls back.
+const configuredGaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
+const gaId =
+  configuredGaId &&
+  /^G-[A-Z0-9]+$/.test(configuredGaId) &&
+  !configuredGaId.includes("XXXX")
+    ? configuredGaId
+    : "G-9QGJLZ68KD";
 const siteOrigin = Astro.site ?? Astro.url;
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
 const ogImageUrl = new URL("/og.jpg", siteOrigin).href;
@@ -38,6 +45,9 @@ const ogImageUrl = new URL("/og.jpg", siteOrigin).href;
     {robots && <meta name="robots" content={robots} />}
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="icon"
