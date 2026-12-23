@@ -265,19 +265,21 @@ const socials = [
 </style>
 
 <script>
+  import { onScrollFrame } from "../scripts/on-scroll";
+
   function initFastContact() {
     const bar = document.querySelector<HTMLElement>("[data-fast-contact]");
-    if (!bar) return;
+    if (!bar || bar.dataset.fastReady === "true") return;
 
     const heroSelector = bar.dataset.hero || ".dance-hero";
     const contactSelector = bar.dataset.contact || "#kontakt";
     const hero = document.querySelector<HTMLElement>(heroSelector);
     const contact = document.querySelector<HTMLElement>(contactSelector);
     if (!hero || !contact) return;
+    bar.dataset.fastReady = "true";
 
     const cta = bar.querySelector<HTMLAnchorElement>("[data-fast-cta]");
     let visible = false;
-    let ticking = false;
 
     const setVisible = (next: boolean) => {
       if (visible === next) return;
@@ -287,18 +289,11 @@ const socials = [
     };
 
     const update = () => {
-      ticking = false;
       const heroBottom = hero.getBoundingClientRect().bottom;
       const contactTop = contact.getBoundingClientRect().top;
       const pastHero = heroBottom <= 0;
       const atContact = contactTop <= window.innerHeight - 10;
       setVisible(pastHero && !atContact);
-    };
-
-    const requestUpdate = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
     };
 
     cta?.addEventListener("click", (event) => {
@@ -308,9 +303,7 @@ const socials = [
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    update();
+    onScrollFrame(update);
   }
 
   initFastContact();

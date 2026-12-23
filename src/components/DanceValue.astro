@@ -150,6 +150,7 @@ const rails = [
   }
 
   .dance-value__pin {
+    position: -webkit-sticky;
     position: sticky;
     top: 0;
     display: flex;
@@ -356,6 +357,8 @@ const rails = [
 </style>
 
 <script>
+  import { onScrollFrame } from "../scripts/on-scroll";
+
   const section = document.querySelector<HTMLElement>("[data-value]");
 
   if (section) {
@@ -444,7 +447,6 @@ const rails = [
     };
 
     if (!reduce) {
-      let frame = 0;
       let dragging = false;
       let startX = 0;
       let startRaw = 0;
@@ -460,7 +462,6 @@ const rails = [
       const TAP_MOVE = 12;
 
       const update = () => {
-        frame = 0;
         const raw = progressFromWindow();
         const textAmount = textFromProgress(raw);
 
@@ -474,8 +475,7 @@ const rails = [
       };
 
       const requestUpdate = () => {
-        if (frame) return;
-        frame = requestAnimationFrame(update);
+        update();
       };
 
       const panWidth = () => {
@@ -548,9 +548,7 @@ const rails = [
         if (tap?.id === event.pointerId) tap = null;
       };
 
-      update();
-      window.addEventListener("scroll", requestUpdate, { passive: true });
-      window.addEventListener("resize", requestUpdate);
+      onScrollFrame(update);
       mobile.addEventListener("change", requestUpdate);
 
       strip?.addEventListener("pointerdown", onPointerDown);

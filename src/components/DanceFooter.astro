@@ -524,6 +524,8 @@ const logoBadges = [
 </style>
 
 <script>
+  import { onScrollFrame } from "../scripts/on-scroll";
+
   const footer = document.querySelector<HTMLElement>(".dance-footer");
   const badges = [
     ...document.querySelectorAll<HTMLElement>("[data-footer-badge]"),
@@ -667,10 +669,7 @@ const logoBadges = [
         requestRender();
       };
 
-      setTargetsFromScroll();
-      requestRender();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll, { passive: true });
+      onScrollFrame(onScroll);
     }
   }
 </script>

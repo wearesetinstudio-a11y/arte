@@ -363,6 +363,8 @@ const tickerSequence = Array.from({ length: 8 }, () => tickerItems).flat();
     display: flex;
     width: max-content;
     animation: dance-hero-ticker 90s linear infinite;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
   }
 
   .dance-hero__ticker-group {
@@ -394,11 +396,11 @@ const tickerSequence = Array.from({ length: 8 }, () => tickerItems).flat();
 
   @keyframes dance-hero-ticker {
     from {
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
     }
 
     to {
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
     }
   }
 
@@ -891,6 +893,7 @@ const tickerSequence = Array.from({ length: 8 }, () => tickerItems).flat();
     filter: blur(12px);
     perspective: 600px;
     transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
     will-change: transform;
     transform:
       translate3d(var(--badge-tx), var(--badge-ty), 0)
@@ -906,6 +909,7 @@ const tickerSequence = Array.from({ length: 8 }, () => tickerItems).flat();
     position: relative;
     display: grid;
     transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
     animation: dance-badge-flip-x 10s ease-in-out infinite;
   }
 
@@ -1451,6 +1455,8 @@ const tickerSequence = Array.from({ length: 8 }, () => tickerItems).flat();
 </style>
 
 <script>
+  import { onScrollFrame } from "../scripts/on-scroll";
+
   const clockEl = document.querySelector<HTMLTimeElement>("[data-poznan-clock]");
 
   const formatPoznanTime = (date: Date) =>
@@ -1495,7 +1501,6 @@ const tickerSequence = Array.from({ length: 8 }, () => tickerItems).flat();
   if (heroEl && navEl && navSlot) {
     let lastScrollY = window.scrollY;
     let pinned = false;
-    let frame = 0;
 
     const unpinNav = () => {
       pinned = false;
@@ -1507,7 +1512,6 @@ const tickerSequence = Array.from({ length: 8 }, () => tickerItems).flat();
     };
 
     const updatePinnedNav = () => {
-      frame = 0;
       if (document.documentElement.classList.contains("is-dance-menu-open")) {
         return;
       }
@@ -1545,13 +1549,7 @@ const tickerSequence = Array.from({ length: 8 }, () => tickerItems).flat();
       lastScrollY = y;
     };
 
-    const onNavScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(updatePinnedNav);
-    };
-
-    updatePinnedNav();
-    window.addEventListener("scroll", onNavScroll, { passive: true });
+    onScrollFrame(updatePinnedNav);
     window.addEventListener("resize", () => {
       if (!pinned) return;
       navSlot.style.height = `${navEl.offsetHeight}px`;
@@ -1772,10 +1770,7 @@ const tickerSequence = Array.from({ length: 8 }, () => tickerItems).flat();
         requestRender();
       };
 
-      setTargetsFromScroll();
-      requestRender();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll, { passive: true });
+      onScrollFrame(onScroll);
     }
   }
 </script>

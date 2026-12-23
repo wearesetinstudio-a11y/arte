@@ -125,6 +125,7 @@ const ribbonPathId = "dance-about-ribbon-path";
   }
 
   .dance-about__pin {
+    position: -webkit-sticky;
     position: sticky;
     top: 0;
     display: flex;
@@ -325,6 +326,8 @@ const ribbonPathId = "dance-about-ribbon-path";
 </style>
 
 <script>
+  import { onScrollFrame } from "../scripts/on-scroll";
+
   const section = document.querySelector<HTMLElement>("[data-about]");
 
   if (section) {
@@ -380,22 +383,12 @@ const ribbonPathId = "dance-about-ribbon-path";
     };
 
     if (!reduce) {
-      let frame = 0;
-
       const update = () => {
-        frame = 0;
         paintWords(textFromProgress(progressFromWindow()));
       };
 
-      const requestUpdate = () => {
-        if (frame) return;
-        frame = requestAnimationFrame(update);
-      };
-
-      update();
-      window.addEventListener("scroll", requestUpdate, { passive: true });
-      window.addEventListener("resize", requestUpdate);
-      mobile.addEventListener("change", requestUpdate);
+      onScrollFrame(update);
+      mobile.addEventListener("change", update);
     }
 
     if (ribbon && textPath && path && !reduce) {
