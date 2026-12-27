@@ -344,26 +344,6 @@ import Layout from "../layouts/Layout.astro";
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .error-page__title,
-    .error-page__footer {
-      animation: none;
-    }
-
-    .error-page__badge {
-      opacity: 1;
-      filter: none;
-      transition: none;
-    }
-
-    .error-page__badge-flip {
-      animation: none;
-    }
-
-    .error-page__badge-face--back {
-      display: none;
-    }
-  }
 </style>
 
 <script>
@@ -371,16 +351,13 @@ import Layout from "../layouts/Layout.astro";
   const badges = [
     ...document.querySelectorAll<HTMLElement>(".error-page [data-badge]"),
   ];
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
 
   for (const badge of badges) {
     requestAnimationFrame(() => badge.classList.add("is-ready"));
   }
 
-  if (page && badges.length && !reduceMotion) {
+  if (page && badges.length) {
     const MAX_TILT = 18;
     const MAX_PULL = 14;
     const RANGE = 320;

@@ -287,42 +287,6 @@ const ribbonPathId = "dance-about-ribbon-path";
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .dance-about {
-      height: auto;
-    }
-
-    .dance-about__pin {
-      position: relative;
-      height: auto;
-      overflow: visible;
-      padding-block: clamp(5rem, 14vh, 8rem);
-    }
-
-    .dance-about__inner {
-      height: auto;
-    }
-
-    .dance-about__media {
-      aspect-ratio: 4 / 5;
-      max-height: 32rem;
-    }
-
-    .dance-about__word {
-      --ink: 1;
-    }
-
-    .dance-about__ribbon {
-      pointer-events: none;
-    }
-
-    @media (max-width: 900px) {
-      .dance-about__media {
-        aspect-ratio: 2224 / 2776;
-        max-height: none;
-      }
-    }
-  }
 </style>
 
 <script>
@@ -340,9 +304,6 @@ const ribbonPathId = "dance-about-ribbon-path";
     const path = section.querySelector<SVGPathElement>(
       "#dance-about-ribbon-path",
     );
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
     const mobile = window.matchMedia("(max-width: 900px)");
 
     const clamp = (value: number, min: number, max: number) =>
@@ -382,7 +343,7 @@ const ribbonPathId = "dance-about-ribbon-path";
       return clamp((raw - 0.08) / 0.78, 0, 1);
     };
 
-    if (!reduce) {
+    {
       const update = () => {
         paintWords(textFromProgress(progressFromWindow()));
       };
@@ -391,7 +352,7 @@ const ribbonPathId = "dance-about-ribbon-path";
       mobile.addEventListener("change", update);
     }
 
-    if (ribbon && textPath && path && !reduce) {
+    if (ribbon && textPath && path) {
       const pathLength = path.getTotalLength();
       const textLength = textPath.getComputedTextLength();
       const copies = 8;

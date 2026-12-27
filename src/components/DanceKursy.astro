@@ -457,30 +457,6 @@ const descriptionLines = (text: string) => {
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .dance-kursy__line,
-    .dance-kursy__num {
-      transition: none;
-    }
-
-    .dance-kursy__tab.is-loading .dance-kursy__line-fill,
-    .dance-kursy__content.is-active .dance-kursy__desc-line {
-      animation: none;
-    }
-
-    .dance-kursy__desc-line {
-      opacity: 1;
-      transform: none;
-    }
-
-    .dance-kursy__slide {
-      transition: none;
-    }
-
-    .dance-kursy__tab.is-loading .dance-kursy__line-fill {
-      transform: scaleX(1);
-    }
-  }
 </style>
 
 <script>
@@ -496,12 +472,8 @@ const descriptionLines = (text: string) => {
     const slides = [
       ...section.querySelectorAll<HTMLElement>("[data-kursy-slide]"),
     ];
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
     const IDLE_MS = 3000;
-    const PROGRESS_MS = reduce ? 0 : 2400;
+    const PROGRESS_MS = 2400;
     let activeIndex = 0;
     let idleTimer = 0;
     let progressTimer = 0;
@@ -549,7 +521,7 @@ const descriptionLines = (text: string) => {
 
       list.scrollTo({
         left: Math.max(0, nextLeft),
-        behavior: reduce ? "auto" : "smooth",
+        behavior: "smooth",
       });
     };
 
@@ -576,7 +548,7 @@ const descriptionLines = (text: string) => {
         panel.classList.toggle("is-active", on);
         panel.toggleAttribute("hidden", !on);
 
-        if (on && !reduce) {
+        if (on) {
           panel.classList.remove("is-active");
           void panel.offsetWidth;
           panel.classList.add("is-active");
@@ -664,7 +636,7 @@ const descriptionLines = (text: string) => {
       noteInteraction();
 
       if (scroll) {
-        section.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        section.scrollIntoView({ behavior: "smooth" });
       }
 
       return true;

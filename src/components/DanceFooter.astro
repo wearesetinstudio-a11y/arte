@@ -516,11 +516,6 @@ const logoBadges = [
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .dance-footer__badge {
-      will-change: auto;
-    }
-  }
 </style>
 
 <script>
@@ -530,9 +525,6 @@ const logoBadges = [
   const badges = [
     ...document.querySelectorAll<HTMLElement>("[data-footer-badge]"),
   ];
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
 
   // Re-trigger kursy scroll when the same hash is tapped again
@@ -547,7 +539,7 @@ const logoBadges = [
     });
   }
 
-  if (footer && badges.length && !reduceMotion) {
+  if (footer && badges.length) {
     const MAX_TILT = 18;
     const MAX_PULL = 10;
     const RANGE = 280;

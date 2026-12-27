@@ -524,34 +524,6 @@ const ctas = [
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .home__nav-group a,
-    .home__cta-cover,
-    .home__cta-label,
-    .home__cta-arrow,
-    .home__photo {
-      transition: none;
-    }
-
-    .home__cta:hover .home__cta-cover,
-    .home__cta:focus-visible .home__cta-cover {
-      transform: none;
-      opacity: 1;
-    }
-
-    .home__cta-cover {
-      opacity: 0;
-    }
-
-    .home__cta:hover .home__cta-cover,
-    .home__cta:focus-visible .home__cta-cover {
-      opacity: 1;
-    }
-
-    .home__photo {
-      transform: none !important;
-    }
-  }
 </style>
 
 <script>
@@ -562,11 +534,7 @@ const ctas = [
     ...document.querySelectorAll<HTMLElement>(".home__photo"),
   ];
 
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  if (!reduceMotion && photos.length) {
+  if (photos.length) {
     let frame = 0;
     let pointerX = window.innerWidth / 2;
     let pointerY = window.innerHeight / 2;

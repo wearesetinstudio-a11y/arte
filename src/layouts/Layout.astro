@@ -140,14 +140,6 @@ const ogImageUrl = new URL("/og.jpg", siteOrigin).href;
           window.scrollTo(0, 0);
         } catch (_) {}
 
-        try {
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            document.documentElement.classList.remove("is-loading");
-            window.scrollTo(0, 0);
-            return;
-          }
-        } catch (_) {}
-
         // Hard failsafe if the Lottie module fails to load
         window.setTimeout(function () {
           var root = document.documentElement;

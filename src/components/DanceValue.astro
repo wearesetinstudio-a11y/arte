@@ -333,27 +333,6 @@ const rails = [
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .dance-value {
-      height: auto;
-    }
-
-    .dance-value__pin {
-      position: relative;
-      height: auto;
-      overflow: visible;
-      padding-block: clamp(5rem, 14vh, 8rem);
-    }
-
-    .dance-value__frames,
-    .dance-value__strip {
-      display: none;
-    }
-
-    .dance-value__word {
-      --ink: 1;
-    }
-  }
 </style>
 
 <script>
@@ -366,9 +345,6 @@ const rails = [
     const rails = [...section.querySelectorAll<HTMLElement>("[data-rail]")];
     const strip = section.querySelector<HTMLElement>("[data-value-strip]");
     const track = section.querySelector<HTMLElement>("[data-strip-track]");
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
     const mobile = window.matchMedia("(max-width: 720px)");
 
     const clamp = (value: number, min: number, max: number) =>
@@ -446,7 +422,7 @@ const rails = [
       );
     };
 
-    if (!reduce) {
+    {
       let dragging = false;
       let startX = 0;
       let startRaw = 0;
